@@ -43,7 +43,7 @@ local infiniteyieldbutton = Instance.new("TextButton")
 local hirushubbutton = Instance.new("TextButton")
 local nothingemotesfebutton = Instance.new("TextButton")
 local vexrohub = Instance.new("TextButton")
-local dropkick = Instance.new("TextButton")
+local moondiety = Instance.new("TextButton")
 local closebutton = Instance.new("TextButton")
 local TextLabel = Instance.new("TextLabel")
 local minimizebutton = Instance.new("TextButton")
@@ -133,7 +133,7 @@ vexrohub.TextScaled = true
 vexrohub.TextSize = 14.000
 vexrohub.TextWrapped = true
 
-dropkick.Name = "dropkick"
+dropkick.Name = "moondiety"
 dropkick.Parent = background
 dropkick.BackgroundColor3 = Color3.fromRGB(34, 56, 255)
 dropkick.BorderColor3 = Color3.fromRGB(0, 0, 0)
@@ -141,7 +141,7 @@ dropkick.BorderSizePixel = 0
 dropkick.Position = UDim2.new(0.29285714, 0, 0.6112957, 0)
 dropkick.Size = UDim2.new(0, 232, 0, 34)
 dropkick.Font = Enum.Font.Arial
-dropkick.Text = "dropkick (hehe) "
+dropkick.Text = "moondiety"
 dropkick.TextColor3 = Color3.fromRGB(0, 0, 0)
 dropkick.TextScaled = true
 dropkick.TextSize = 14.000
@@ -220,7 +220,7 @@ nothingemotesfebutton.MouseButton1Click:Connect(function()
 end)
 
 dropkick.MouseButton1Click:Connect(function()
-	runScript("dropkick", "https://raw.githubusercontent.com/gsm231/Fe-DropKick/refs/heads/main/V0.1")
+	runScript("moondiety", "https://moondiety.com/loader")
 end)
 
 hirushubbutton.MouseButton1Click:Connect(function()
