@@ -141,7 +141,7 @@ TextButton_5.BorderSizePixel = 0
 TextButton_5.Position = UDim2.new(0.300546438, 0, 0.700348437, 0)
 TextButton_5.Size = UDim2.new(0, 200, 0, 50)
 TextButton_5.Font = Enum.Font.Arial
-TextButton_5.Text = "dropkick (lol)"
+TextButton_5.Text = "moondiety"
 TextButton_5.TextColor3 = Color3.fromRGB(0, 0, 0)
 TextButton_5.TextScaled = true
 TextButton_5.TextSize = 14.000
@@ -225,7 +225,7 @@ TextButton_4.MouseButton1Click:Connect(function()
 end)
 
 TextButton_5.MouseButton1Click:Connect(function()
-	runScript("dropkick", "https://raw.githubusercontent.com/gsm231/Fe-DropKick/refs/heads/main/V0.1")
+	runScript("moondiety", "https://moondiety.com/loader")
 end)
 
 -- Dragging via dragpart:
