@@ -7,10 +7,11 @@ local UserInputService = game:GetService("UserInputService")
 local localPlayer = Players.LocalPlayer
 local playerGui = localPlayer:WaitForChild("PlayerGui")
 
--- Fecha apenas instâncias anteriores DESTE mesmo script (tallesqui scripts)
-local SCRIPT_TAG_NAME = "TallesquiScriptsGui"
+-- Fecha apenas instâncias anteriores DESTE mesmo script (hiru's hub (but simpler))
+local SCRIPT_GUI_NAME = "tallesqui_simple_gui"
+local SCRIPT_TAG_NAME = "TalSimpleGui"
 
-local function closeExistingTallesquiGuis(container)
+local function closeExistingSimpleHubGuis(container)
 	if not container then return end
 	local ok, children = pcall(function()
 		return container:GetChildren()
@@ -18,7 +19,7 @@ local function closeExistingTallesquiGuis(container)
 	if not ok then return end
 
 	for _, child in ipairs(children) do
-		if child:IsA("ScreenGui") and child.Name == "gui" then
+		if child:IsA("ScreenGui") and child.Name == SCRIPT_GUI_NAME then
 			local marker = child:FindFirstChild(SCRIPT_TAG_NAME)
 			if marker and marker:IsA("BoolValue") and marker.Value == true then
 				pcall(function()
@@ -29,160 +30,160 @@ local function closeExistingTallesquiGuis(container)
 	end
 end
 
-closeExistingTallesquiGuis(playerGui)
+closeExistingSimpleHubGuis(playerGui)
 pcall(function()
-	closeExistingTallesquiGuis(game:GetService("CoreGui"))
+	closeExistingSimpleHubGuis(game:GetService("CoreGui"))
 end)
 
 -- Instances:
 
-local gui = Instance.new("ScreenGui")
-local DragFrame = Instance.new("Frame")
+local ScreenGui = Instance.new("ScreenGui")
+local dragpart = Instance.new("Frame")
+local UIGradient = Instance.new("UIGradient")
 local background = Instance.new("ImageLabel")
-local infiniteyieldbutton = Instance.new("TextButton")
-local hirushubbutton = Instance.new("TextButton")
-local nothingemotesfebutton = Instance.new("TextButton")
-local vexrohub = Instance.new("TextButton")
-local moondiety = Instance.new("TextButton")
+local TextButton = Instance.new("TextButton")
+local TextButton_2 = Instance.new("TextButton")
+local TextButton_3 = Instance.new("TextButton")
+local TextButton_4 = Instance.new("TextButton")
+local TextButton_5 = Instance.new("TextButton")
+local guititle = Instance.new("TextLabel")
 local closebutton = Instance.new("TextButton")
-local TextLabel = Instance.new("TextLabel")
 local minimizebutton = Instance.new("TextButton")
 
 local scriptMarker = Instance.new("BoolValue")
 scriptMarker.Name = SCRIPT_TAG_NAME
 scriptMarker.Value = true
-scriptMarker.Parent = gui
+scriptMarker.Parent = ScreenGui
 
 --Properties:
 
-gui.Name = "gui"
-gui.Parent = playerGui
-gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.Name = SCRIPT_GUI_NAME
+ScreenGui.Parent = playerGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 
-DragFrame.Name = "DragFrame"
-DragFrame.Parent = gui
-DragFrame.BackgroundColor3 = Color3.fromRGB(34, 56, 255)
-DragFrame.BorderColor3 = Color3.fromRGB(0, 0, 0)
-DragFrame.BorderSizePixel = 0
-DragFrame.Position = UDim2.new(0.371785641, 0, 0.17605634, 0)
-DragFrame.Size = UDim2.new(0, 560, 0, 342)
-DragFrame.Active = true
+dragpart.Name = "dragpart"
+dragpart.Parent = ScreenGui
+dragpart.BackgroundColor3 = Color3.fromRGB(0, 0, 255)
+dragpart.BorderColor3 = Color3.fromRGB(0, 0, 0)
+dragpart.BorderSizePixel = 0
+dragpart.Position = UDim2.new(0.349008083, 0, 0.184272304, 0)
+dragpart.Size = UDim2.new(0, 549, 0, 330)
+dragpart.Active = true
+
+UIGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, Color3.fromRGB(198, 139, 185)), ColorSequenceKeypoint.new(1.00, Color3.fromRGB(198, 139, 185))}
+UIGradient.Parent = dragpart
 
 background.Name = "background"
-background.Parent = DragFrame
+background.Parent = dragpart
 background.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 background.BorderColor3 = Color3.fromRGB(0, 0, 0)
 background.BorderSizePixel = 0
-background.Position = UDim2.new(0, 0, 0.119883038, 0)
-background.Size = UDim2.new(0, 560, 0, 301)
+background.Position = UDim2.new(0, 0, 0.130303025, 0)
+background.Size = UDim2.new(0, 549, 0, 287)
 background.Image = "rbxassetid://108598128424055"
 
-infiniteyieldbutton.Name = "infiniteyieldbutton"
-infiniteyieldbutton.Parent = background
-infiniteyieldbutton.BackgroundColor3 = Color3.fromRGB(34, 56, 255)
-infiniteyieldbutton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-infiniteyieldbutton.BorderSizePixel = 0
-infiniteyieldbutton.Position = UDim2.new(0.0178571437, 0, 0.0897009969, 0)
-infiniteyieldbutton.Size = UDim2.new(0, 232, 0, 34)
-infiniteyieldbutton.Font = Enum.Font.Arial
-infiniteyieldbutton.Text = "infinite yield"
-infiniteyieldbutton.TextColor3 = Color3.fromRGB(0, 0, 0)
-infiniteyieldbutton.TextScaled = true
-infiniteyieldbutton.TextSize = 14.000
-infiniteyieldbutton.TextWrapped = true
+TextButton.Parent = background
+TextButton.BackgroundColor3 = Color3.fromRGB(0, 0, 255)
+TextButton.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextButton.BorderSizePixel = 0
+TextButton.Position = UDim2.new(0.0145719489, 0, 0.0452961661, 0)
+TextButton.Size = UDim2.new(0, 200, 0, 50)
+TextButton.Font = Enum.Font.Arial
+TextButton.Text = "infinite yield"
+TextButton.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextButton.TextScaled = true
+TextButton.TextSize = 14.000
+TextButton.TextWrapped = true
 
-hirushubbutton.Name = "hirushubbutton"
-hirushubbutton.Parent = background
-hirushubbutton.BackgroundColor3 = Color3.fromRGB(34, 56, 255)
-hirushubbutton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-hirushubbutton.BorderSizePixel = 0
-hirushubbutton.Position = UDim2.new(0.553571403, 0, 0.0897009969, 0)
-hirushubbutton.Size = UDim2.new(0, 232, 0, 34)
-hirushubbutton.Font = Enum.Font.Arial
-hirushubbutton.Text = "hiru's hub"
-hirushubbutton.TextColor3 = Color3.fromRGB(0, 0, 0)
-hirushubbutton.TextScaled = true
-hirushubbutton.TextSize = 14.000
-hirushubbutton.TextWrapped = true
+TextButton_2.Parent = background
+TextButton_2.BackgroundColor3 = Color3.fromRGB(0, 0, 255)
+TextButton_2.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextButton_2.BorderSizePixel = 0
+TextButton_2.Position = UDim2.new(0.564663053, 0, 0.0452961661, 0)
+TextButton_2.Size = UDim2.new(0, 200, 0, 50)
+TextButton_2.Font = Enum.Font.Arial
+TextButton_2.Text = "my bff's hub"
+TextButton_2.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextButton_2.TextScaled = true
+TextButton_2.TextSize = 14.000
+TextButton_2.TextWrapped = true
 
-nothingemotesfebutton.Name = "nothingemotesfebutton"
-nothingemotesfebutton.Parent = background
-nothingemotesfebutton.BackgroundColor3 = Color3.fromRGB(34, 56, 255)
-nothingemotesfebutton.BorderColor3 = Color3.fromRGB(0, 0, 0)
-nothingemotesfebutton.BorderSizePixel = 0
-nothingemotesfebutton.Position = UDim2.new(0.0178571437, 0, 0.35215947, 0)
-nothingemotesfebutton.Size = UDim2.new(0, 232, 0, 34)
-nothingemotesfebutton.Font = Enum.Font.Arial
-nothingemotesfebutton.Text = "nothing emotes fe"
-nothingemotesfebutton.TextColor3 = Color3.fromRGB(0, 0, 0)
-nothingemotesfebutton.TextScaled = true
-nothingemotesfebutton.TextSize = 14.000
-nothingemotesfebutton.TextWrapped = true
+TextButton_3.Parent = background
+TextButton_3.BackgroundColor3 = Color3.fromRGB(0, 0, 255)
+TextButton_3.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextButton_3.BorderSizePixel = 0
+TextButton_3.Position = UDim2.new(0.0145719489, 0, 0.376306623, 0)
+TextButton_3.Size = UDim2.new(0, 200, 0, 50)
+TextButton_3.Font = Enum.Font.Arial
+TextButton_3.Text = "nothing emotes fe"
+TextButton_3.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextButton_3.TextScaled = true
+TextButton_3.TextSize = 14.000
+TextButton_3.TextWrapped = true
 
-vexrohub.Name = "vexrohub"
-vexrohub.Parent = background
-vexrohub.BackgroundColor3 = Color3.fromRGB(34, 56, 255)
-vexrohub.BorderColor3 = Color3.fromRGB(0, 0, 0)
-vexrohub.BorderSizePixel = 0
-vexrohub.Position = UDim2.new(0.553571403, 0, 0.35215947, 0)
-vexrohub.Size = UDim2.new(0, 232, 0, 34)
-vexrohub.Font = Enum.Font.Arial
-vexrohub.Text = "vexro hub"
-vexrohub.TextColor3 = Color3.fromRGB(0, 0, 0)
-vexrohub.TextScaled = true
-vexrohub.TextSize = 14.000
-vexrohub.TextWrapped = true
+TextButton_4.Parent = background
+TextButton_4.BackgroundColor3 = Color3.fromRGB(0, 0, 255)
+TextButton_4.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextButton_4.BorderSizePixel = 0
+TextButton_4.Position = UDim2.new(0.564663053, 0, 0.376306623, 0)
+TextButton_4.Size = UDim2.new(0, 200, 0, 50)
+TextButton_4.Font = Enum.Font.Arial
+TextButton_4.Text = "vexro hub"
+TextButton_4.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextButton_4.TextScaled = true
+TextButton_4.TextSize = 14.000
+TextButton_4.TextWrapped = true
 
-dropkick.Name = "moondiety"
-dropkick.Parent = background
-dropkick.BackgroundColor3 = Color3.fromRGB(34, 56, 255)
-dropkick.BorderColor3 = Color3.fromRGB(0, 0, 0)
-dropkick.BorderSizePixel = 0
-dropkick.Position = UDim2.new(0.29285714, 0, 0.6112957, 0)
-dropkick.Size = UDim2.new(0, 232, 0, 34)
-dropkick.Font = Enum.Font.Arial
-dropkick.Text = "moondiety"
-dropkick.TextColor3 = Color3.fromRGB(0, 0, 0)
-dropkick.TextScaled = true
-dropkick.TextSize = 14.000
-dropkick.TextWrapped = true
+TextButton_5.Parent = background
+TextButton_5.BackgroundColor3 = Color3.fromRGB(0, 0, 255)
+TextButton_5.BorderColor3 = Color3.fromRGB(0, 0, 0)
+TextButton_5.BorderSizePixel = 0
+TextButton_5.Position = UDim2.new(0.300546438, 0, 0.700348437, 0)
+TextButton_5.Size = UDim2.new(0, 200, 0, 50)
+TextButton_5.Font = Enum.Font.Arial
+TextButton_5.Text = "moondiety"
+TextButton_5.TextColor3 = Color3.fromRGB(0, 0, 0)
+TextButton_5.TextScaled = true
+TextButton_5.TextSize = 14.000
+TextButton_5.TextWrapped = true
+
+guititle.Name = "guititle"
+guititle.Parent = dragpart
+guititle.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+guititle.BackgroundTransparency = 1.000
+guititle.BorderColor3 = Color3.fromRGB(0, 0, 0)
+guititle.BorderSizePixel = 0
+guititle.Position = UDim2.new(0, 0, -0.0121212117, 0)
+guititle.Size = UDim2.new(0, 289, 0, 50)
+guititle.Font = Enum.Font.Bodoni
+guititle.Text = "tallesqui scripts"
+guititle.TextColor3 = Color3.fromRGB(0, 0, 0)
+guititle.TextScaled = true
+guititle.TextSize = 14.000
+guititle.TextWrapped = true
 
 closebutton.Name = "closebutton"
-closebutton.Parent = DragFrame
+closebutton.Parent = dragpart
 closebutton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
 closebutton.BorderColor3 = Color3.fromRGB(0, 0, 0)
 closebutton.BorderSizePixel = 0
-closebutton.Position = UDim2.new(0.926785707, 0, 0, 0)
-closebutton.Size = UDim2.new(0, 41, 0, 41)
-closebutton.Font = Enum.Font.Arial
+closebutton.Position = UDim2.new(0.905282319, 0, 0, 0)
+closebutton.Size = UDim2.new(0, 52, 0, 43)
+closebutton.Font = Enum.Font.SourceSans
 closebutton.Text = "x"
 closebutton.TextColor3 = Color3.fromRGB(0, 0, 0)
 closebutton.TextScaled = true
 closebutton.TextSize = 14.000
 closebutton.TextWrapped = true
 
-TextLabel.Parent = DragFrame
-TextLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-TextLabel.BackgroundTransparency = 1.000
-TextLabel.BorderColor3 = Color3.fromRGB(0, 0, 0)
-TextLabel.BorderSizePixel = 0
-TextLabel.Position = UDim2.new(0, 0, 0.0175438598, 0)
-TextLabel.Size = UDim2.new(0, 186, 0, 28)
-TextLabel.Font = Enum.Font.Bodoni
-TextLabel.Text = "tallesqui scripts"
-TextLabel.TextColor3 = Color3.fromRGB(244, 244, 244)
-TextLabel.TextScaled = true
-TextLabel.TextSize = 14.000
-TextLabel.TextWrapped = true
-
 minimizebutton.Name = "minimizebutton"
-minimizebutton.Parent = DragFrame
-minimizebutton.BackgroundColor3 = Color3.fromRGB(255, 239, 16)
+minimizebutton.Parent = dragpart
+minimizebutton.BackgroundColor3 = Color3.fromRGB(255, 213, 0)
 minimizebutton.BorderColor3 = Color3.fromRGB(0, 0, 0)
 minimizebutton.BorderSizePixel = 0
-minimizebutton.Position = UDim2.new(0.853571415, 0, 0, 0)
-minimizebutton.Size = UDim2.new(0, 41, 0, 41)
-minimizebutton.Font = Enum.Font.Arial
+minimizebutton.Position = UDim2.new(0.810564637, 0, 0, 0)
+minimizebutton.Size = UDim2.new(0, 52, 0, 43)
+minimizebutton.Font = Enum.Font.SourceSans
 minimizebutton.Text = "-"
 minimizebutton.TextColor3 = Color3.fromRGB(0, 0, 0)
 minimizebutton.TextScaled = true
@@ -207,27 +208,27 @@ local function runScript(name, url)
 	end)
 end
 
-vexrohub.MouseButton1Click:Connect(function()
-	runScript("vexro hub", "https://vexroscripts.com.tr/vexroemotes.luau")
-end)
-
-infiniteyieldbutton.MouseButton1Click:Connect(function()
+TextButton.MouseButton1Click:Connect(function()
 	runScript("infinite yield", "https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source")
 end)
 
-nothingemotesfebutton.MouseButton1Click:Connect(function()
-	runScript("nothing emotes fe", "https://pastebin.com/raw/weRe6di9")
-end)
-
-dropkick.MouseButton1Click:Connect(function()
-	runScript("moondiety", "https://moondiety.com/loader")
-end)
-
-hirushubbutton.MouseButton1Click:Connect(function()
+TextButton_2.MouseButton1Click:Connect(function()
 	runScript("hiru's hub", "https://raw.githubusercontent.com/hiruxxz/my-roblox-scripts/refs/heads/main/oasis.lua")
 end)
 
--- Dragging via DragFrame:
+TextButton_3.MouseButton1Click:Connect(function()
+	runScript("nothing emotes fe", "https://pastebin.com/raw/weRe6di9")
+end)
+
+TextButton_4.MouseButton1Click:Connect(function()
+	runScript("vexro hub", "https://vexroscripts.com.tr/vexroemotes.luau")
+end)
+
+TextButton_5.MouseButton1Click:Connect(function()
+	runScript("moondiety", "https://moondiety.com/loader")
+end)
+
+-- Dragging via dragpart:
 
 local isClosed = false
 local dragging = false
@@ -246,7 +247,7 @@ end
 
 local function updateDrag(input)
 	local delta = input.Position - dragStart
-	DragFrame.Position = UDim2.new(
+	dragpart.Position = UDim2.new(
 		startPos.X.Scale,
 		startPos.X.Offset + delta.X,
 		startPos.Y.Scale,
@@ -254,7 +255,7 @@ local function updateDrag(input)
 	)
 end
 
-local dragBeganConn = DragFrame.InputBegan:Connect(function(input)
+local dragBeganConn = dragpart.InputBegan:Connect(function(input)
 	if isClosed then return end
 	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
 		if isPointInsideGuiObject(minimizebutton, input.Position) or isPointInsideGuiObject(closebutton, input.Position) then
@@ -262,7 +263,7 @@ local dragBeganConn = DragFrame.InputBegan:Connect(function(input)
 		end
 		dragging = true
 		dragStart = input.Position
-		startPos = DragFrame.Position
+		startPos = dragpart.Position
 		dragInput = input
 
 		input.Changed:Connect(function()
@@ -273,7 +274,7 @@ local dragBeganConn = DragFrame.InputBegan:Connect(function(input)
 	end
 end)
 
-local dragChangedConn = DragFrame.InputChanged:Connect(function(input)
+local dragChangedConn = dragpart.InputChanged:Connect(function(input)
 	if isClosed then return end
 	if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
 		dragInput = input
@@ -290,14 +291,14 @@ end)
 -- Controls (Minimize / Toggle / Close):
 
 local isMinimized = false
-local savedDragFrameSize = DragFrame.Size
-local minimizedDragFrameSize = UDim2.new(0, DragFrame.Size.X.Offset, 0, 41)
+local savedDragpartSize = dragpart.Size
+local minimizedDragpartSize = UDim2.new(0, dragpart.Size.X.Offset, 0, 43)
 
 local function setMinimized(state)
 	if isClosed then return end
 	isMinimized = state
 	background.Visible = not isMinimized
-	DragFrame.Size = isMinimized and minimizedDragFrameSize or savedDragFrameSize
+	dragpart.Size = isMinimized and minimizedDragpartSize or savedDragpartSize
 	minimizebutton.Text = isMinimized and "+" or "-"
 end
 
@@ -324,5 +325,5 @@ closebutton.MouseButton1Click:Connect(function()
 		end
 	end
 
-	gui:Destroy()
+	ScreenGui:Destroy()
 end)
